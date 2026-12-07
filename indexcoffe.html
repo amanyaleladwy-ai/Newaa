@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نُقطة قهوة | قهوة مختصة تصلك طازجة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf6f0;
+      --surface: #ffffff;
+      --primary: #3b2314;
+      --accent: #c87d4b;
+      --accent-dark: #a86234;
+      --text: #23170f;
+      --muted: #6e5a4f;
+      --border: #eadfd3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      background: rgba(250, 246, 240, 0.92);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(8px);
+      z-index: 10;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #fff;
+      padding: 11px 22px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      background-color: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      padding: 72px 0 56px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #f3e4d6;
+      color: var(--primary);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.25;
+      color: var(--primary);
+      margin-bottom: 16px;
+      font-weight: 800;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .hero-card {
+      background: linear-gradient(145deg, #3b2314, #5d3822);
+      color: #fff;
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 18px 40px rgba(59, 35, 20, 0.16);
+    }
+
+    .hero-card h2 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .hero-card p {
+      color: #f0e2d6;
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      padding-top: 14px;
+      font-size: 0.9rem;
+    }
+
+    .section {
+      padding: 52px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.8rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 34px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(35, 23, 15, 0.06);
+    }
+
+    .card-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .card h3 {
+      color: var(--primary);
+      margin-bottom: 8px;
+      font-size: 1.15rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 14px;
+    }
+
+    .price {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1.05rem;
+    }
+
+    .order-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--primary);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid #d5c5b5;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+
+    .msg {
+      margin-top: 12px;
+      font-weight: 700;
+      color: #1b6b3a;
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+    }
+
+    @media (max-width: 820px) {
+      .hero, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding-top: 44px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">نُقطة <span>قهوة</span></a>
+      <a href="#order" class="btn">اطلب الآن</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div>
+        <span class="badge">تحميص أسبوعي طازج</span>
+        <h1>فنجان قهوة مختصة يبدأ يومك بتركيز وهدوء</h1>
+        <p>
+          ننتقي محاصيل القهوة المختصة بعناية ونحمصها بدفعات صغيرة لتصل إليك بأعلى جودة ونكهة واضحة، سواء للبيت أو للمكتب.
+        </p>
+        <div class="hero-actions">
+          <a href="#products" class="btn">تصفح المحاصيل</a>
+          <a href="#order" class="btn btn-outline">حجز طلب سريع</a>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <h2>باقة البداية الأسبوعية</h2>
+        <p>تجربة مختارة من 3 محاصيل متنوعة مع دليل تحضير بسيط لكل نوع.</p>
+        <div class="stat-row">
+          <span>التحميص: أسبوعي</span>
+          <span>التوصيل: سريع</span>
+        </div>
+      </aside>
+    </section>
+
+    <section id="products" class="section container">
+      <h2 class="section-title">أبرز المحاصيل</h2>
+      <p class="section-sub">مناسبة للتقطير اليدوي والإسبريسو</p>
+
+      <div class="grid-3">
+        <article class="card">
+          <span class="card-tag">إثيوبيا • يرقاتشيف</span>
+          <h3>إيحاءات زهرية وحمضية متوازنة</h3>
+          <p>تحميص متوسط فاتح يبرز النكهات الفاكهية الناعمة مع قوام خفيف ومريح.</p>
+          <div class="price">240 ج.م / 250 جم</div>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">كولومبيا • هويلا</span>
+          <h3>كراميل وشوكولاتة داكنة</h3>
+          <p>خيار مثالي لمحبي القوام الغني والمذاق الدافئ في الصباح الباكر.</p>
+          <div class="price">260 ج.م / 250 جم</div>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">البرازيل • موجيانا</span>
+          <h3>بندق وحلاوة طبيعية</h3>
+          <p>متوازن وسهل التحضير، مناسب جداً للإسبريسو والمشروبات بالحليب.</p>
+          <div class="price">215 ج.م / 250 جم</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="order" class="section container">
+      <div class="order-box">
+        <h2 class="section-title" style="margin-bottom: 18px;">اطلب عبوتك الآن</h2>
+        <form id="orderForm">
+          <div class="form-group">
+            <label for="name">الاسم</label>
+            <input type="text" id="name" required placeholder="اكتب اسمك" />
+          </div>
+          <div class="form-group">
+            <label for="crop">اختر المحصول</label>
+            <select id="crop">
+              <option>إثيوبيا - يرقاتشيف (250 جم)</option>
+              <option>كولومبيا - هويلا (250 جم)</option>
+              <option>البرازيل - موجيانا (250 جم)</option>
+            </select>
+          </div>
+          <button type="submit" class="btn" style="width: 100%;">تأكيد الطلب التجريبي</button>
+          <p id="confirmMsg" class="msg">تم تسجيل طلبك التجريبي بنجاح — شكرًا لتجربتك "نُقطة قهوة"!</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 نُقطة قهوة — نموذج صفحة هبوط تم إنشاؤه باستخدام الذكاء الاصطناعي
+  </footer>
+
+  <script>
+    const form = document.getElementById('orderForm');
+    const msg = document.getElementById('confirmMsg');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      msg.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
